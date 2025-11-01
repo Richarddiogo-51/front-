@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATELIER - Moda Minimalista</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #2c2c2c;
+            background: #fafafa;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            padding: 25px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 24px;
+            color: #2c2c2c;
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: #888;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #2c2c2c;
+            color: #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #888;
+        }
+
+        .hero {
+            margin-top: 80px;
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23d4c5b9" width="1200" height="800"/><path fill="%23e8ddd4" d="M0 400 Q300 300 600 400 T1200 400 V800 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 45px;
+            border: 2px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #2c2c2c;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .collection {
+            max-width: 1400px;
+            margin: 100px auto;
+            padding: 0 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+            color: #2c2c2c;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: #fff;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e8ddd4, #d4c5b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #fff;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .categories {
+            background: #fff;
+            padding: 100px 50px;
+        }
+
+        .categories-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            cursor: pointer;
+            background: linear-gradient(135deg, #2c2c2c, #4a4a4a);
+            transition: all 0.3s ease;
+        }
+
+        .category-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            transition: background 0.3s ease;
+        }
+
+        .category-card:hover::after {
+            background: rgba(0,0,0,0.1);
+        }
+
+        .category-card.active {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .category-card.active::after {
+            background: rgba(212, 197, 185, 0.2);
+        }
+
+        .product-card {
+            background: #fff;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .category-name {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            color: #fff;
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        footer {
+            background: #2c2c2c;
+            color: #fff;
+            padding: 60px 50px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #d4c5b9;
+        }
+
+        .copyright {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #888;
+            margin-top: 30px;
+        }
+
+        .about-section {
+            max-width: 1400px;
+            margin: 100px auto;
+            padding: 80px 50px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #e8ddd4, #d4c5b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-content h2 {
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            color: #2c2c2c;
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .add-to-cart-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #2c2c2c;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 11px;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .close-cart {
+            font-size: 28px;
+            cursor: pointer;
+            color: #2c2c2c;
+            background: none;
+            border: none;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .remove-item {
+            color: #888;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
+        .remove-item:hover {
+            color: #2c2c2c;
+        }
+
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2c2c2c;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1999;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 25px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+                letter-spacing: 4px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .collection {
+                padding: 0 25px;
+                margin: 60px auto;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 60px 25px;
+                margin: 60px auto;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+           
+            <ul class="nav-links">
+                <li><a href="#colecao">Coleção</a></li>
+                <li><a href="#categorias">Categorias</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        🛒
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ESSÊNCIA MINIMALISTA</h1>
+            <p>Elegância Atemporal para o Seu Estilo</p>
+            <a href="#colecao" class="btn">Explorar Coleção</a>
+        </div>
+    </section>
+
+    <section id="colecao" class="collection">
+        <h2 class="section-title" id="collection-title">Selecione uma Categoria</h2>
+        <div class="filter-buttons" style="text-align: center; margin-bottom: 40px;">
+            <button class="filter-btn" onclick="filterProducts('roupas')" style="padding: 12px 30px; margin: 5px; border: 2px solid #2c2c2c; background: transparent; color: #2c2c2c; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; transition: all 0.3s ease;">Roupas</button>
+            <button class="filter-btn" onclick="filterProducts('acessorios')" style="padding: 12px 30px; margin: 5px; border: 2px solid #2c2c2c; background: transparent; color: #2c2c2c; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; transition: all 0.3s ease;">Acessórios</button>
+            <button class="filter-btn" onclick="filterProducts('calcados')" style="padding: 12px 30px; margin: 5px; border: 2px solid #2c2c2c; background: transparent; color: #2c2c2c; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; transition: all 0.3s ease;">Calçados</button>
+            <button class="filter-btn" onclick="filterProducts('bolsas')" style="padding: 12px 30px; margin: 5px; border: 2px solid #2c2c2c; background: transparent; color: #2c2c2c; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; font-size: 11px; transition: all 0.3s ease;">Bolsas</button>
+        </div>
+        <div class="products-grid">
+            <!-- ROUPAS -->
+            <div class="product-card hidden" data-category="roupas">
+                <div class="product-image">
+                    <img src="https://img.lojasrenner.com.br/item/601233483/original/5.jpg" alt="Blazer Alfaiataria">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Blazer Alfaiataria</div>
+                    <div class="product-price">R$ 489,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Blazer Alfaiataria", 489, "https://img.lojasrenner.com.br/item/601233483/original/5.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="roupas">
+                <div class="product-image">
+                    <img src="https://zinzane.vtexassets.com/arquivos/ids/706781/030059_0030_1-VESTIDO-MIDI-DETALHE-BOTOES.jpg?v=638815495373030000" alt="Vestido Midi">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Vestido Midi</div>
+                    <div class="product-price">R$ 359,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Vestido Midi", 359, "https://zinzane.vtexassets.com/arquivos/ids/706781/030059_0030_1-VESTIDO-MIDI-DETALHE-BOTOES.jpg?v=638815495373030000")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="roupas">
+                <div class="product-image">
+                    <img src="https://cdn.sistemawbuy.com.br/arquivos/db8f861930604b9b605066972788c84a/produtos/65569fe4a0ef3/look_12_1859-670ef5d589cc6.jpg" alt="Camisa Linho">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Camisa Linho</div>
+                    <div class="product-price">R$ 289,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Camisa Linho", 289, "https://cdn.sistemawbuy.com.br/arquivos/db8f861930604b9b605066972788c84a/produtos/65569fe4a0ef3/look_12_1859-670ef5d589cc6.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="roupas">
+                <div class="product-image">
+                    <img src="https://cdn.dooca.store/154648/products/calca-jeans-pantalona-wide-leg-plus-size-premium-1.jpeg?v=1724692340000" alt="Calça Wide Leg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Calça Wide Leg</div>
+                    <div class="product-price">R$ 329,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Calça Wide Leg", 329, "https://cdn.dooca.store/154648/products/calca-jeans-pantalona-wide-leg-plus-size-premium-1.jpeg?v=1724692340000")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="roupas">
+                <div class="product-image">
+                    <img src="https://diforo.cdn.magazord.com.br/img/2023/03/produto/5916/231433919-0745-010-blusa-tricot-oversized-textura.png?ims=635x900" alt="Tricot Oversized">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Tricot Oversized</div>
+                    <div class="product-price">R$ 259,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Tricot Oversized", 259, "https://diforo.cdn.magazord.com.br/img/2023/03/produto/5916/231433919-0745-010-blusa-tricot-oversized-textura.png?ims=635x900")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- ACESSÓRIOS -->
+            <div class="product-card hidden" data-category="acessorios">
+                <div class="product-image">
+                    <img src="https://acdn-us.mitiendanube.com/stores/001/116/055/products/mulher-com-oculos-1674-cdffcb12547417fe1a17520029211542-1024-1024.jpg" alt="Óculos Minimal">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Óculos Minimal</div>
+                    <div class="product-price">R$ 199,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Óculos Minimal", 199, "https://acdn-us.mitiendanube.com/stores/001/116/055/products/mulher-com-oculos-1674-cdffcb12547417fe1a17520029211542-1024-1024.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="acessorios">
+                <div class="product-image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-_ZoxyBYwu1uw9tdIX56W-0a6XQ1X9Ab_Q&s" alt="Relógio Clássico">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Relógio Clássico</div>
+                    <div class="product-price">R$ 549,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Relógio Clássico", 549, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-_ZoxyBYwu1uw9tdIX56W-0a6XQ1X9Ab_Q&s")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="acessorios">
+                <div class="product-image">
+                    <img src="https://m.media-amazon.com/images/I/41XVFYxhABL._SY1000_.jpg" alt="Colar Minimalista">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Colar Minimalista</div>
+                    <div class="product-price">R$ 179,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Colar Minimalista", 179, "https://m.media-amazon.com/images/I/41XVFYxhABL._SY1000_.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="acessorios">
+                <div class="product-image">
+                    <img src="https://www.mafeacessorios.com.br/cdn/shop/files/br0006.png?v=1740506040&width=1080" alt="Brinco Argola">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Brinco Argola</div>
+                    <div class="product-price">R$ 149,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Brinco Argola", 149, "https://www.mafeacessorios.com.br/cdn/shop/files/br0006.png?v=1740506040&width=1080")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="acessorios">
+                <div class="product-image">
+                    <img src="https://scarfme.com.br/cdn/shop/files/lenco-brasil-animal-azul-cetim-de-seda-90x90cm-1.jpg?v=1760699166&width=640" alt="Lenço de Seda">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Lenço de Seda</div>
+                    <div class="product-price">R$ 189,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Lenço de Seda", 189, "https://scarfme.com.br/cdn/shop/files/lenco-brasil-animal-azul-cetim-de-seda-90x90cm-1.jpg?v=1760699166&width=640")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- CALÇADOS -->
+            <div class="product-card hidden" data-category="calcados">
+                <div class="product-image">
+                    <img src="https://grupooscar.vteximg.com.br/arquivos/ids/2120017/Via%20Marte%20Sapato%2024-045001-01%20Cherry%20Verniz%20-6-.jpg?v=638850954144100000" alt="Scarpin Clássico">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Scarpin Clássico</div>
+                    <div class="product-price">R$ 399,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Scarpin Clássico", 399, "https://grupooscar.vteximg.com.br/arquivos/ids/2120017/Via%20Marte%20Sapato%2024-045001-01%20Cherry%20Verniz%20-6-.jpg?v=638850954144100000")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="calcados">
+                <div class="product-image">
+                    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m9k71p0i6v42dd" alt="Tênis Minimalista">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Tênis Minimalista</div>
+                    <div class="product-price">R$ 459,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Tênis Minimalista", 459, "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m9k71p0i6v42dd")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="calcados">
+                <div class="product-image">
+                    <img src="https://secure-static.arezzo.com.br/medias/sys_master/arezzo/arezzo/hf1/hb4/h00/h00/10682238566430/HEADLESS-0327401170017U-HO-BASEIMAGE-Midres-Headless.jpg" alt="Sandália Rasteira">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Sandália Rasteira</div>
+                    <div class="product-price">R$ 279,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Sandália Rasteira", 279, "https://secure-static.arezzo.com.br/medias/sys_master/arezzo/arezzo/hf1/hb4/h00/h00/10682238566430/HEADLESS-0327401170017U-HO-BASEIMAGE-Midres-Headless.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="calcados">
+                <div class="product-image">
+                    <img src="https://img.irroba.com.br/fit-in/600x600/filters:fill(fff):quality(80)/mariapau/catalog/9065-3.jpg" alt="Bota Chelsea">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Bota Chelsea</div>
+                    <div class="product-price">R$ 529,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Bota Chelsea", 529, "https://img.irroba.com.br/fit-in/600x600/filters:fill(fff):quality(80)/mariapau/catalog/9065-3.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="calcados">
+                <div class="product-image">
+                    <img src="https://cdn.awsli.com.br/486/486754/produto/318573557/mule-vivian-preta-1-891ncgbiua.jpg" alt="Mule Elegante">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Mule Elegante</div>
+                    <div class="product-price">R$ 349,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Mule Elegante", 349, "https://cdn.awsli.com.br/486/486754/produto/318573557/mule-vivian-preta-1-891ncgbiua.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+
+            <!-- BOLSAS -->
+            <div class="product-card hidden" data-category="bolsas">
+                <div class="product-image">
+                    <img src="https://img.irroba.com.br/filters:fill(fff):quality(80)/universo/catalog/fotos-compactadas-2/bolsas-editadas/23.jpg" alt="Bolsa de Couro">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Bolsa de Couro</div>
+                    <div class="product-price">R$ 429,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Bolsa de Couro", 429, "https://img.irroba.com.br/filters:fill(fff):quality(80)/universo/catalog/fotos-compactadas-2/bolsas-editadas/23.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="bolsas">
+                <div class="product-image">
+                    <img src="https://kalolia.com.br/cdn/shop/files/Bolsa_Tote_Bag_Essencia_Minimalista_-_Kalolia_2.webp?v=1757012723" alt="Tote Bag Minimalista">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Tote Bag Minimalista</div>
+                    <div class="product-price">R$ 359,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Tote Bag Minimalista", 359, "https://kalolia.com.br/cdn/shop/files/Bolsa_Tote_Bag_Essencia_Minimalista_-_Kalolia_2.webp?v=1757012723")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            <div class="product-card hidden" data-category="bolsas">
+                <div class="product-image">
+                    <img src="https://images.tcdn.com.br/img/img_prod/1180130/bolsa_clutch_sinttica_em_palha_tranada_bege_claro_1_20250807120055_272c0c47813b.jpg" alt="Clutch Elegante">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">Clutch Elegante</div>
+                    <div class="product-price">R$ 299,00</div>
+                    <button class="add-to-cart-btn" onclick='addToCart("Clutch Elegante", 299, "https://images.tcdn.com.br/img/img_prod/1180130/bolsa_clutch_sinttica_em_palha_tranada_bege_claro_1_20250807120055_272c0c47813b.jpg")'>Adicionar ao Carrinho</button>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=800&fit=crop" alt="Loja LOUTA">
+        </div>
+        <div class="about-content">
+            <h2>NOSSA HISTÓRIA</h2>
+            <p>A LOUTA nasceu da paixão pelo minimalismo e pela busca pela essência do que realmente importa. Fundada em 2020, nossa marca reflete a filosofia de que menos é mais.</p>
+            <p>Cada peça é cuidadosamente selecionada para combinar elegância atemporal com funcionalidade moderna. Acreditamos que a moda deve ser uma expressão autêntica de quem você é, sem excessos ou tendências passageiras.</p>
+            <p>Trabalhamos com materiais de alta qualidade e design sofisticado, criando peças que transcendem o tempo e acompanham você em todas as ocasiões. Nossa missão é oferecer não apenas roupas e acessórios, mas uma experiência de estilo consciente e duradouro.</p>
+            <p>Bem-vindo à LOUTA, onde a simplicidade encontra a sofisticação.</p>
+        </div>
+    </section>
+
+    <section id="categorias" class="categories">
+        <h2 class="section-title">Categorias</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterProducts('roupas'); scrollToProducts();">
+                <div class="category-name">Roupas</div>
+            </div>
+            <div class="category-card" onclick="filterProducts('acessorios'); scrollToProducts();">
+                <div class="category-name">Acessórios</div>
+            </div>
+            <div class="category-card" onclick="filterProducts('calcados'); scrollToProducts();">
+                <div class="category-name">Calçados</div>
+            </div>
+            <div class="category-card" onclick="filterProducts('bolsas'); scrollToProducts();">
+                <div class="category-name">Bolsas</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#sobre">Sobre Nós</a>
+                <a href="#contato">Contato</a>
+                <a href="#envio">Envio</a>
+                <a href="#trocas">Trocas</a>
+                <a href="#privacidade">Privacidade</a>
+            </div>
+            <div class="copyright">
+                © 2025 LOUTA. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrinho Lateral -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrinho</h3>
+            <button class="close-cart" onclick="toggleCart()">×</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <div class="empty-cart">Seu carrinho está vazio</div>
+        </div>
+        <div class="cart-footer" id="cart-footer" style="display: none;">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const categoryCards = document.querySelectorAll('.category-card');
+            const collectionTitle = document.getElementById('collection-title');
+            
+            // Atualiza os botões de filtro
+            filterButtons.forEach(btn => {
+                btn.style.background = 'transparent';
+                btn.style.color = '#2c2c2c';
+            });
+            
+            // Remove active de todos os cards de categoria
+            categoryCards.forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Adiciona active ao card clicado
+            const clickedCard = Array.from(categoryCards).find(card => 
+                card.querySelector('.category-name').textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === category
+            );
+            if (clickedCard) {
+                clickedCard.classList.add('active');
+            }
+            
+            // Atualiza o título
+            const categoryNames = {
+                'roupas': 'Roupas',
+                'acessorios': 'Acessórios',
+                'calcados': 'Calçados',
+                'bolsas': 'Bolsas'
+            };
+            collectionTitle.textContent = categoryNames[category] || 'Selecione uma Categoria';
+            
+            // Filtra os produtos
+            products.forEach(product => {
+                if (product.dataset.category === category) {
+                    product.classList.remove('hidden');
+                } else {
+                    product.classList.add('hidden');
+                }
+            });
+            
+            // Ativa o botão correspondente
+            const activeBtn = Array.from(filterButtons).find(btn => 
+                btn.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === category
+            );
+            if (activeBtn) {
+                activeBtn.style.background = '#2c2c2c';
+                activeBtn.style.color = '#fff';
+            }
+        }
+        
+        function scrollToProducts() {
+            document.getElementById('colecao').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Efeito hover nos botões
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                if (this.style.background === 'transparent' || this.style.background === '') {
+                    this.style.background = '#f0f0f0';
+                }
+            });
+            btn.addEventListener('mouseleave', function() {
+                if (this.style.background === 'rgb(240, 240, 240)') {
+                    this.style.background = 'transparent';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
